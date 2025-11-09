@@ -1,0 +1,37 @@
+{% extends 'student_sidebar.html' %}
+
+{% block title %}Course | Student Management{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="fw-bold text-primary mb-3">Available Courses</h2>
+    <p class="text-muted mb-4">Browse the courses you can join and continue learning.</p>
+    <div class="row g-4">
+        {% for course in courses %}
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+
+                {% if course.image %}
+                <img src="{{ course.image.url }}" class="card-img-top rounded-top-4" style="height: 180px; object-fit: cover;">
+                {% else %}
+                <img src="https://via.placeholder.com/300x180?text=No+Image" class="card-img-top rounded-top-4"  style="height: 180px; object-fit: cover;">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5 class="fw-bold text-dark">{{ course.name }}</h5>
+                    <p class="text-muted small mb-4">Duration: {{ course.duration }} months</p>
+                    <p>Description :-</p>
+                    <p class="text-muted small " style=" overflow: hidden;">
+                        {{ course.description|default:"No description available." }}
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">No courses available at the moment.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'student_sidebar.html' %}
+
+{% block title %}Home | Student Management{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="fw-bold mb-4">Welcome, Student back</h2>
+    <p class="text-muted">Here’s a quick overview of your academic information.</p>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center p-3">
+                <h5 class="text-danger">Courses Enrolled</h5>
+                <h2 class="fw-bold">{{total|default:0}}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center p-3">
+                <h5 class="text-success">Completed Courses</h5>
+                <h2 class="fw-bold">{{completed|default:0}}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center p-3">
+                <h5 class="text-primary">Ongoing Courses</h5>
+                <h2 class="fw-bold">{{ongoing|default:0}}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4 p-4 bg-white rounded-4 shadow-sm">
+    <h5 class="fw-bold text-secondary mb-3">Quick Tips</h5>
+    <ul class="list-unstyled">
+        <li class="text-muted">• Access enrolled courses from the sidebar.</li>
+        <li class="text-muted">• Track your course progress status.</li>
+        <li class="text-muted">• Update your profile anytime.</li>
+    </ul>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'student_sidebar.html' %}
+
+{% block title %}Enrolled-Course | Student Management{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="fw-bold text-primary mb-3">Enrolled Courses</h2>
+    <p class="text-muted mb-4">Here are the courses you are currently enrolled in.</p>
+
+    <div class="row g-4">
+        {% for e in courses %}
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+
+                {% if e.course.image %}
+                <img src="{{ e.course.image.url }}" 
+                     class="card-img-top rounded-top-4"
+                     style="height: 180px; object-fit: cover;">
+                {% else %}
+                <img src="https://via.placeholder.com/300x180?text=No+Image"
+                     class="card-img-top rounded-top-4">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5 class="fw-bold">{{ e.course.name }}</h5>
+                    <p class="text-muted small mb-1">Duration: {{ e.course.duration }} months</p>
+
+                    <!-- Status Badge -->
+                    {% if e.status == "ongoing" %}
+                        <span class="badge bg-info">{{ e.status }}</span>
+                    {% elif e.status == "completed" %}
+                        <span class="badge bg-success">{{ e.status }}</span>
+                    {% elif e.status == "pending" %}
+                        <span class="badge bg-warning text-dark">{{ e.status }}</span>
+                    {% else %}
+                        <span class="badge bg-danger">{{ e.status }}</span>
+                    {% endif %}
+
+                    {% if e.status == "ongoing" or e.status == 'completed' %}
+                    <div class="d-flex justify-content-end mt-3">
+                        <a href="{% url 'course_details' e.course.id %}" 
+                           class="btn btn-sm btn-primary px-3">
+                            View
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="d-flex justify-content-end mt-3"> 
+                        <button class="btn btn-sm fw-bold px-3" style="background-color: rgb(116, 117, 117); color: white;">
+                            Locked
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">You haven't enrolled in any courses yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

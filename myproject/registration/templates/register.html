@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #717273, #6610f2);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gradient-icon {
+            background: linear-gradient(135deg, #a9d0fa, #6610f2); /* blue to purple */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: 0.3s ease;
+        }
+
+        .gradient-icon:hover {
+            background: linear-gradient(135deg, #f8ddbe, #ca8a12); /* orange to pink on hover */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="container mt-5">
+    <form method="POST" enctype="multipart/form-data" class="shadow p-4 rounded bg-light position-relative" style=" max-width: 500px;width: 100%;margin: 50px auto;background-color: #ffffff;box-shadow: 0 4px 15px rgba(0,0,0,0.1);border-radius: 15px;padding: 30px 40px;">
+        <h3 class="mb-4 text-center">SIGN-UP</h3>
+         <a href="{% url 'home' %}" class="gradient-icon position-absolute top-0 end-0 m-4 fs-3">
+            <i class="bi bi-house-door-fill"></i>
+        </a>
+        <hr>
+        {% csrf_token %}
+        <div class="row-mb-3 mt-4">
+            {{ form.as_p }}
+        </div>
+        <div class="text-center mt-3">
+            <p class="mb-1">Already have an account?
+                <a href="{% url 'login' %}" class="text-success fw-semibold text-decoration-none">Login</a>
+            </p>
+        </div>
+        <div class="text-center mt-2">
+        <button type="submit" class="btn btn-primary">Register</button>
+        </div>
+    </form>
+     <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    {% if messages %}
+        {% for message in messages %}
+        <script>
+            Toastify({
+                  text: "{{ message|escapejs }}",
+                  duration: 3000,
+                  close: true,
+                  gravity: "top",
+                  position: "right",
+                  style: {
+                      background: "{% if message.tags == 'success' %}linear-gradient(135deg,#28a745,#20c997){% elif message.tags == 'error' %}linear-gradient(135deg,#dc3545,#ff6b6b){% else %}linear-gradient(135deg,#6c757d,#adb5bd){% endif %}",
+                      color: "white",
+                      fontWeight: "600",
+                      padding: '12px 18px',
+                      borderRadius: '10px',
+                      boxShadow: '0 4px 12px rgba(0,0,0,0.2)'
+                  }
+              }).showToast();
+            </script>
+        {% endfor %}
+    {% endif %}
+</body>
+</html>

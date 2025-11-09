@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Student Management{% endblock %}
+
+{% block content %}
+<section class="text-center mt-5">
+  <h2 class="fw-bold">Welcome to Student Management Portal</h2>
+  <p class="text-muted fs-5">
+    Simplifying the way you handle student data — from registration to results.
+  </p>
+  <a href="{% url 'register' %}" class="btn btn-primary px-4 py-2 mt-3">Get Started</a>
+</section>
+{% endblock %}

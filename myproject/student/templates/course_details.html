@@ -1,0 +1,53 @@
+{% extends 'student_sidebar.html' %}
+
+{% block title %}Course Details | Student Management{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg border-0 rounded-4 p-4 " style="max-width: 900px; width: 100%;">   
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-5">
+                        {% if course.image %}
+                            <img src="{{ course.image.url }}" 
+                                alt="{{ course.name }}" 
+                                class="rounded-4 shadow w-100"
+                                style="max-height: 300px; object-fit: cover;">
+                        {% else %}
+                            <img src="https://via.placeholder.com/400x300?text=No+Image" 
+                                class="rounded shadow w-100"
+                                style="max-height: 300px; object-fit: cover;">
+                        {% endif %}
+                    </div>
+                    <div class="col-md-7 text-center text-md-center">
+                        <h3 class="fw-bold text-dark mb-0">{{ course.name|upper }}</h3>
+                    </div>
+                </div>
+                <h4 class="fw-bold text-dark mb-3">Tutorial Video</h4>
+                {% if course.tutorial_video %}
+                    <video width="100%" controls class="rounded mb-4 shadow">
+                        <source src="{{ course.tutorial_video.url }}" type="video/mp4">
+                        Your browser does not support video playback.
+                    </video>
+                {% else %}
+                    <div class="alert alert-warning text-center">
+                        No tutorial video available.
+                    </div>
+                {% endif %}
+                <p class="text-muted mb-2">
+                    <strong>Updated On:</strong> {{ course.created_at }}
+                </p>
+                <p class="text-muted mb-2">
+                    <strong>Duration:</strong> {{ course.duration }} Months
+                </p>
+                <p class="text-muted mb-3">
+                    <strong>Description:</strong><br>
+                    {{ course.description|default:"No description available." }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div
+
+{% endblock %}
