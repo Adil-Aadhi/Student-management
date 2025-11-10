@@ -30,7 +30,7 @@ class Courses(models.Model):
     description=models.TextField(blank=True)
     duration=models.CharField(max_length=50)
     image=models.ImageField(upload_to='course_images/',null=True,blank=True)
-    tutorial_video =models.FileField(upload_to='course_video/',null=True,blank=True)
+    tutorial_video =models.URLField(max_length=500, null=True, blank=True) 
     status=models.BooleanField(default=False)
     created_at=models.DateTimeField(auto_now_add=True)
 

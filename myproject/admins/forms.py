@@ -36,5 +36,5 @@ class CourseForm(forms.ModelForm):
             'description':forms.Textarea(attrs={'class':'form-control','placeholder':'Course Description'}),
             'duration':forms.TextInput(attrs={'class':'form-control','placeholder':'Course Duration'}),
             'image':forms.ClearableFileInput(attrs={'class':'form-control'}),
-            'tutorial_video':forms.ClearableFileInput(attrs={'class':'form-control'}),
+            'tutorial_video':forms.URLInput(attrs={'class':'form-control'}),
         }

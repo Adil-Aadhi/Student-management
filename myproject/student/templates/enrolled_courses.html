@@ -3,15 +3,25 @@
 {% block title %}Enrolled-Course | Student Management{% endblock %}
 
 {% block content %}
+<style>
+.cards {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cards:hover {
+    transform: scale(1.01);
+    cursor: pointer;
+}
+</style>
 <div class="container mt-4">
     <h2 class="fw-bold text-primary mb-3">Enrolled Courses</h2>
     <p class="text-muted mb-4">Here are the courses you are currently enrolled in.</p>
 
-    <div class="row g-4">
+    <div class=" row g-4">
         {% for e in courses %}
         <div class="col-md-4">
 
-            <div class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="cards card shadow-sm border-0 rounded-4 h-100">
 
                 {% if e.course.image %}
                 <img src="{{ e.course.image.url }}" 

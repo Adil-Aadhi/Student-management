@@ -3,12 +3,21 @@
 {% block title %}Course | Student Management{% endblock %}
 
 {% block content %}
+<style>
+.cards {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cards:hover {
+    transform: scale(1.01);
+}
+</style>
 <div class="container mt-4">
     <h2 class="fw-bold text-primary mb-3">Available Courses</h2>
     <p class="text-muted mb-4">Browse the courses you can join and continue learning.</p>
     <div class="row g-4">
         {% for course in courses %}
-        <div class="col-md-3">
+        <div class="cards col-md-3">
             <div class="card shadow-sm border-0 rounded-4 h-100">
 
                 {% if course.image %}
@@ -22,10 +31,12 @@
                     <p class="text-muted small mb-4">Duration: {{ course.duration }} months</p>
                     <p>Description :-</p>
                     <p class="text-muted small " style=" overflow: hidden;">
-                        {{ course.description|default:"No description available." }}
+                        {{ course.description|default:"No description available."|truncatewords:20 }}
                     </p>
-
                 </div>
+                <!-- <div class="d-flex justify-content-end mt-3 p-3">
+                    <a href-="#" class="btn btn-sm btn-danger px-3">Request</a>
+                </div> -->
 
             </div>
         </div>
